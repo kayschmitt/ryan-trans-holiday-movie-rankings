@@ -20,6 +20,87 @@
       box-sizing: border-box;
     }
 
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .music-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--cream);
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--cream);
+      box-shadow: 0 8px 24px rgba(8, 40, 31, 0.28);
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+    }
+
+    .music-toggle[aria-pressed="true"] {
+      background: var(--green);
+    }
+
+    .christmas-mouse,
+    .trail-reindeer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 45;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      font-size: 36px;
+      line-height: 1;
+      filter: drop-shadow(0 7px 7px rgba(8, 40, 31, 0.26));
+      transform: translate(-100px, -100px);
+      will-change: transform;
+    }
+
+    .christmas-mouse {
+      z-index: 46;
+    }
+
+    .christmas-mouse::before {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 12px;
+      left: 15px;
+      top: -1px;
+      transform: rotate(-12deg);
+      border-radius: 11px 11px 3px 3px;
+      background: var(--red);
+      border-bottom: 3px solid var(--cream);
+      box-shadow: 8px 7px 0 -4px var(--cream);
+    }
+
+    .trail-reindeer {
+      z-index: 44;
+      font-size: 40px;
+      opacity: 0.92;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .christmas-mouse,
+      .trail-reindeer {
+        display: none;
+      }
+    }
+
     body {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
@@ -627,6 +708,10 @@
 </head>
 
 <body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <button class="music-toggle" type="button" aria-label="Play Christmas music" aria-pressed="false" title="Play Christmas music">&#9835;</button>
+  <div class="christmas-mouse" aria-hidden="true">🐭</div>
+  <div class="trail-reindeer" aria-hidden="true">🦌</div>
   <main class="page">
     <header>
       <div>
@@ -799,6 +884,142 @@
 
     search.addEventListener("input", (event) => render(event.target.value));
     render();
+
+    const snowCanvas = document.querySelector("#snow-canvas");
+    const snowContext = snowCanvas.getContext("2d");
+    let snowWidth = 0;
+    let snowHeight = 0;
+    let snowflakes = [];
+
+    function resizeSnow() {
+      const ratio = window.devicePixelRatio || 1;
+      snowWidth = window.innerWidth;
+      snowHeight = window.innerHeight;
+      snowCanvas.width = snowWidth * ratio;
+      snowCanvas.height = snowHeight * ratio;
+      snowCanvas.style.width = `${snowWidth}px`;
+      snowCanvas.style.height = `${snowHeight}px`;
+      snowContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(120, Math.max(45, Math.floor(snowWidth / 14)));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowWidth,
+        y: Math.random() * snowHeight,
+        radius: 1 + Math.random() * 2.8,
+        speed: 0.35 + Math.random() * 1.1,
+        drift: -0.35 + Math.random() * 0.7,
+        opacity: 0.35 + Math.random() * 0.55
+      }));
+    }
+
+    function drawSnow() {
+      snowContext.clearRect(0, 0, snowWidth, snowHeight);
+      for (const flake of snowflakes) {
+        snowContext.beginPath();
+        snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        snowContext.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        snowContext.fill();
+        flake.y += flake.speed;
+        flake.x += flake.drift;
+        if (flake.y > snowHeight + 5) {
+          flake.y = -5;
+          flake.x = Math.random() * snowWidth;
+        }
+        if (flake.x > snowWidth + 5) flake.x = -5;
+        if (flake.x < -5) flake.x = snowWidth + 5;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    resizeSnow();
+    window.addEventListener("resize", resizeSnow);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) drawSnow();
+
+    const christmasMouse = document.querySelector(".christmas-mouse");
+    const trailReindeer = document.querySelector(".trail-reindeer");
+    let mouseTargetX = -100;
+    let mouseTargetY = -100;
+    let mouseX = -100;
+    let mouseY = -100;
+    let reindeerX = -100;
+    let reindeerY = -100;
+
+    window.addEventListener("pointermove", (event) => {
+      mouseTargetX = event.clientX - 24;
+      mouseTargetY = event.clientY - 24;
+    });
+
+    function followPointer() {
+      mouseX += (mouseTargetX - mouseX) * 0.22;
+      mouseY += (mouseTargetY - mouseY) * 0.22;
+      reindeerX += (mouseX - reindeerX - 52) * 0.08;
+      reindeerY += (mouseY - reindeerY + 20) * 0.08;
+
+      christmasMouse.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      trailReindeer.style.transform = `translate(${reindeerX}px, ${reindeerY}px)`;
+      requestAnimationFrame(followPointer);
+    }
+
+    if (!window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+      followPointer();
+    }
+
+    const musicToggle = document.querySelector(".music-toggle");
+    let audioContext = null;
+    let musicTimer = null;
+    let musicStep = 0;
+
+    const holidayNotes = [
+      261.63, 261.63, 392.00, 392.00, 440.00, 392.00, 349.23, 329.63,
+      293.66, 293.66, 349.23, 349.23, 329.63, 293.66, 261.63
+    ];
+
+    function playHolidayNote(frequency) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "triangle";
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.10, audioContext.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.28);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.30);
+    }
+
+    function startMusic() {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      audioContext.resume();
+      playHolidayNote(holidayNotes[0]);
+      musicStep = 1;
+      musicTimer = window.setInterval(() => {
+        playHolidayNote(holidayNotes[musicStep % holidayNotes.length]);
+        musicStep++;
+      }, 300);
+    }
+
+    function stopMusic() {
+      window.clearInterval(musicTimer);
+      musicTimer = null;
+      if (audioContext) audioContext.suspend();
+    }
+
+    musicToggle.addEventListener("click", () => {
+      const isPlaying = musicToggle.getAttribute("aria-pressed") === "true";
+      if (isPlaying) {
+        stopMusic();
+        musicToggle.setAttribute("aria-pressed", "false");
+        musicToggle.setAttribute("aria-label", "Play Christmas music");
+        musicToggle.setAttribute("title", "Play Christmas music");
+        musicToggle.textContent = "♪";
+      } else {
+        startMusic();
+        musicToggle.setAttribute("aria-pressed", "true");
+        musicToggle.setAttribute("aria-label", "Pause Christmas music");
+        musicToggle.setAttribute("title", "Pause Christmas music");
+        musicToggle.textContent = "❚❚";
+      }
+    });
   </script>
 </body>
 
