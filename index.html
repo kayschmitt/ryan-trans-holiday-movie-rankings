@@ -5,6 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Team Holiday Movie Rankings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Mountains+of+Christmas:wght@700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --ink: #15372f;
@@ -54,7 +58,7 @@
 
     body {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Bree Serif", Georgia, serif;
       color: var(--ink);
       background:
         radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px),
@@ -101,18 +105,26 @@
     header::after {
       content: "";
       position: absolute;
-      left: 0;
-      bottom: -5px;
-      width: 92px;
-      height: 8px;
-      background: repeating-linear-gradient(135deg, var(--red) 0 8px, var(--cream) 8px 16px);
+      left: -18px;
+      right: -18px;
+      bottom: -9px;
+      width: calc(100% + 36px);
+      height: 10px;
+      background:
+        repeating-linear-gradient(135deg,
+          var(--red) 0 14px,
+          var(--cream) 14px 28px);
+      border: 2px solid var(--cream);
       border-radius: 999px;
+      box-shadow:
+        0 4px 10px rgba(21, 55, 47, 0.14),
+        inset 0 3px 5px rgba(255, 255, 255, 0.22);
     }
 
     .eyebrow {
       margin: 0 0 10px;
       color: var(--red);
-      font-family: Arial, sans-serif;
+      font-family: "Bree Serif", Georgia, serif;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.18em;
@@ -121,6 +133,7 @@
 
     h1 {
       margin: 0;
+      font-family: "Mountains of Christmas", cursive;
       max-width: 760px;
       color: var(--ink);
       text-shadow: 2px 2px 0 rgba(229, 184, 75, 0.24);
@@ -132,7 +145,7 @@
     .summary {
       min-width: 164px;
       text-align: right;
-      font-family: Arial, sans-serif;
+      font-family: "Bree Serif", Georgia, serif;
     }
 
     .summary strong {
@@ -167,7 +180,7 @@
       background: #15372f;
       color: #fffaf0;
       box-shadow: 0 10px 24px rgba(8, 40, 31, 0.28);
-      font-family: Arial, sans-serif;
+      font-family: "Bree Serif", Georgia, serif;
       font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
@@ -195,6 +208,11 @@
 
     .tooltip-box li {
       margin: 2px 0;
+    }
+
+    .movie-row:nth-last-child(-n+3) .tooltip-box {
+      top: auto;
+      bottom: calc(100% + 10px);
     }
 
     .tooltip-target:hover .tooltip-box,
@@ -248,7 +266,7 @@
       min-width: 0;
       border: 1px solid rgba(31, 87, 72, 0.12);
       border-radius: 8px;
-      overflow: hidden;
+      overflow: visible;
       background: rgba(255, 250, 240, 0.78);
       box-shadow: 0 12px 28px rgba(21, 55, 47, 0.08);
     }
@@ -338,7 +356,7 @@
     .movie-row h3 {
       margin: 0 0 7px;
       color: var(--ink);
-      font-family: Arial, sans-serif;
+      font-family: "Bree Serif", Georgia, serif;
       font-size: 17px;
       line-height: 1.2;
     }
@@ -537,7 +555,7 @@
     <header>
       <div>
         <p class="eyebrow">23 teammates · One cozy debate</p>
-        <h1>Holiday Movie Rankings</h1>
+        <h1>Ryan Trans Team Top Holiday Movies</h1>
       </div>
       <div class="summary">
         <strong>69</strong>
@@ -547,7 +565,6 @@
 
     <section>
       <div class="section-heading">
-        <h2>Ryan Trans Holiday Movie Rankings</h2>
         <div class="controls">
           <label for="search" hidden>Search movies</label>
           <input id="search" type="search" placeholder="Search the list" />
@@ -768,7 +785,7 @@
     jingleBells.volume = 0.55;
 
     function startMusic() {
-      jingleBells.play().catch(() => {});
+      jingleBells.play().catch(() => { });
     }
 
     function stopMusic() {
