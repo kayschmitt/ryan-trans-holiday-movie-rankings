@@ -768,37 +768,65 @@
     let musicStep = 0;
 
     const holidayNotes = [
-      261.63, 261.63, 392.00, 392.00, 440.00, 392.00, 349.23, 329.63,
-      293.66, 293.66, 349.23, 349.23, 329.63, 293.66, 261.63
+      { frequency: 329.63, duration: 300 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 329.63, duration: 600 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 329.63, duration: 600 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 392.00, duration: 300 },
+      { frequency: 261.63, duration: 300 },
+      { frequency: 293.66, duration: 300 },
+      { frequency: 329.63, duration: 900 },
+      { frequency: 349.23, duration: 300 },
+      { frequency: 349.23, duration: 300 },
+      { frequency: 349.23, duration: 300 },
+      { frequency: 349.23, duration: 300 },
+      { frequency: 349.23, duration: 300 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 329.63, duration: 300 },
+      { frequency: 392.00, duration: 300 },
+      { frequency: 392.00, duration: 300 },
+      { frequency: 349.23, duration: 300 },
+      { frequency: 293.66, duration: 300 },
+      { frequency: 261.63, duration: 900 }
     ];
 
-    function playHolidayNote(frequency) {
+    function playHolidayNote(frequency, duration = 300) {
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
       oscillator.type = "triangle";
       oscillator.frequency.value = frequency;
       gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.10, audioContext.currentTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.28);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + (duration / 1000) * 0.88);
       oscillator.connect(gain);
       gain.connect(audioContext.destination);
       oscillator.start();
-      oscillator.stop(audioContext.currentTime + 0.30);
+      oscillator.stop(audioContext.currentTime + duration / 1000);
     }
 
     function startMusic() {
       audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
       audioContext.resume();
-      playHolidayNote(holidayNotes[0]);
-      musicStep = 1;
-      musicTimer = window.setInterval(() => {
-        playHolidayNote(holidayNotes[musicStep % holidayNotes.length]);
+      musicStep = 0;
+
+      function scheduleNextNote() {
+        const note = holidayNotes[musicStep % holidayNotes.length];
+        playHolidayNote(note.frequency, note.duration);
         musicStep++;
-      }, 300);
+        musicTimer = window.setTimeout(scheduleNextNote, note.duration);
+      }
+
+      scheduleNextNote();
     }
 
     function stopMusic() {
-      window.clearInterval(musicTimer);
+      window.clearTimeout(musicTimer);
       musicTimer = null;
       if (audioContext) audioContext.suspend();
     }
