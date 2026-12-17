@@ -232,6 +232,47 @@
       padding: 18px;
     }
 
+    .tooltip-target {
+      position: relative;
+      display: inline-block;
+      cursor: help;
+    }
+
+    .tooltip-target::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      z-index: 80;
+      width: max-content;
+      max-width: 280px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 250, 240, 0.28);
+      border-radius: 6px;
+      background: #15372f;
+      color: #fffaf0;
+      box-shadow: 0 10px 24px rgba(8, 40, 31, 0.28);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.55;
+      white-space: pre-line;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 6px);
+      transition: opacity 150ms ease, transform 150ms ease, visibility 150ms;
+      pointer-events: none;
+    }
+
+    .tooltip-target:hover::after,
+    .tooltip-target:focus-within::after,
+    .tooltip-target:focus::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
     .card-info h2 {
       margin: 0 0 12px;
       font-family: Arial, sans-serif;
@@ -660,7 +701,8 @@
 
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
-  <button class="music-toggle" type="button" aria-label="Play Christmas music" aria-pressed="false" title="Play Christmas music">&#9835;</button>
+  <button class="music-toggle" type="button" aria-label="Play Christmas music" aria-pressed="false"
+    title="Play Christmas music">&#9835;</button>
   <main class="page">
     <header>
       <div>
@@ -737,6 +779,46 @@
       return movies.filter((item) => item[1] === movie[1]).length > 1;
     }
 
+    const pickedBy = {
+      "National Lampoon's Christmas Vacation": ["Logan Ames", "John Gill", "Austin Elliott", "Todd Harding", "Nils Landsberg", "Michael Snow", "Nick Ruffcorn", "Greg Halligan", "Jack Geiser"],
+      "Home Alone": ["Mildred Samantha Hernandez", "Raju Nichols", "Todd Harding", "Xavier Perez-OC", "Alicia Drummond", "David Maricle", "Maggie Belser", "Erica Dugdale", "Greg Halligan"],
+      "Elf": ["Monica Roesner", "John Gill", "Todd Harding", "Riley Delancy", "Alicia Drummond", "Erica Dugdale"],
+      "How the Grinch Stole Christmas": ["Logan Ames", "Austin Elliott", "Raju Nichols", "Lance Gerstner"],
+      "The Santa Clause": ["Kayla Schmitt", "Alicia Drummond", "Greg Halligan"],
+      "Klaus": ["Monica Roesner", "Logan Ames", "Mildred Samantha Hernandez"],
+      "The Polar Express": ["Raju Nichols", "Riley Delancy", "David Maricle"],
+      "Gremlins": ["Nils Landsberg", "Xavier Perez-OC", "Rich Christensen"],
+      "Scrooged": ["John Gill", "Michael Snow"],
+      "Die Hard": ["Nick Ruffcorn", "Rich Christensen"],
+      "Red One": ["Nick Ruffcorn", "Lance Gerstner"],
+      "The Muppet Christmas Carol": ["Maggie Belser", "Rich Christensen"],
+      "Love Actually": ["Kayla Schmitt"],
+      "Love Hard": ["Kayla Schmitt"],
+      "White Christmas": ["Holden Vail"],
+      "Krampus": ["Holden Vail"],
+      "It's a Wonderful Life": ["Holden Vail"],
+      "Spirited": ["Monica Roesner"],
+      "Christmas with the Kranks": ["Austin Elliott"],
+      "Last Holiday": ["Mildred Samantha Hernandez"],
+      "A Christmas Story": ["Nils Landsberg"],
+      "The Year Without a Santa Claus": ["Michael Snow"],
+      "Rise of the Guardians": ["Riley Delancy"],
+      "Edward Scissorhands": ["Xavier Perez-OC"],
+      "The Christmas Card": ["David Maricle"],
+      "A Charlie Brown Christmas": ["Maggie Belser"],
+      "Arthur Christmas": ["Lance Gerstner"],
+      "Meet Me in St. Louis": ["Erica Dugdale"],
+      "Jingle All the Way": ["Jack Geiser"],
+      "Bad Santa": ["Jack Geiser"]
+    };
+
+    function tooltipTitle(movie) {
+      const names = pickedBy[movie[0]] || [];
+      return names.length
+        ? `<span class="tooltip-target" tabindex="0" data-tooltip="${names.join("\\n")}" title="Picked by: ${names.join(", ")}">${movie[0]}</span>`
+        : movie[0];
+    }
+
     const topMovies = document.querySelector("#top-movies");
     topMovies.className = "top-grid";
     topMovies.innerHTML = movies.slice(0, 3).map((movie) => `
@@ -744,7 +826,7 @@
         <span class="rank">${getRank(movie)}</span>
         <img class="poster" src="${movie[2]}" alt="Poster for ${movie[0]}" />
         <div class="card-info">
-          <h2>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${movie[0]}</h2>
+          <h2>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${tooltipTitle(movie)}</h2>
           <p>${movie[1]} ${movie[1] === 1 ? "pick" : "picks"}</p>
         </div>
       </article>
@@ -760,7 +842,7 @@
             <article class="runner-card">
               <span class="rank-mini">${getRank(movie)}</span>
               ${image}
-              <div><h3>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${movie[0]}</h3><p>${movie[1]} picks</p></div>
+              <div><h3>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${tooltipTitle(movie)}</h3><p>${movie[1]} picks</p></div>
             </article>
           `;
     }).join("")}
@@ -793,7 +875,7 @@
                 <span class="number">${String(rank).padStart(2, "0")}</span>
                 ${image}
                 <div class="title-cell">
-                  <h3>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${movie[0]}</h3>
+                  <h3>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${tooltipTitle(movie)}</h3>
                   <div class="pick-indicator" aria-label="${movie[1]} picks">
                     <div class="mini-vote-track"><div class="mini-vote-bar" style="width:${barWidth}%"></div></div>
                     <span>${movie[1]} ${movie[1] === 1 ? "pick" : "picks"}</span>
@@ -817,7 +899,7 @@
                     <span class="number">${String(rank).padStart(2, "0")}</span>
                     ${image}
                     <div class="title-cell">
-                      <h3>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${movie[0]}</h3>
+                      <h3>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${tooltipTitle(movie)}</h3>
                       <div class="pick-indicator" aria-label="${movie[1]} picks">
                         <div class="mini-vote-track"><div class="mini-vote-bar" style="width:${barWidth}%"></div></div>
                         <span>${movie[1]} ${movie[1] === 1 ? "pick" : "picks"}</span>
