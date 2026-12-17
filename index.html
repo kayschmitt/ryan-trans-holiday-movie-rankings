@@ -148,90 +148,6 @@
       letter-spacing: 0.12em;
     }
 
-    .top-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.24fr 0.9fr;
-      align-items: end;
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    .top-card {
-      position: relative;
-      min-width: 0;
-      border: 1px solid rgba(23, 36, 58, 0.12);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #fffdf7;
-      box-shadow: 0 18px 44px rgba(23, 36, 58, 0.14);
-      animation: rise 650ms cubic-bezier(.2, .8, .2, 1) both;
-    }
-
-    .top-card:nth-child(1) {
-      order: 2;
-    }
-
-    .top-card:nth-child(2) {
-      order: 1;
-    }
-
-    .top-card:nth-child(3) {
-      order: 3;
-    }
-
-    .top-card:nth-child(1) {
-      border-top: 6px solid var(--gold);
-      box-shadow: 0 24px 52px rgba(169, 54, 50, 0.20);
-    }
-
-    .top-card:nth-child(2) {
-      border-top: 6px solid #aeb8ad;
-    }
-
-    .top-card:nth-child(3) {
-      border-top: 6px solid #c98b62;
-    }
-
-    .poster {
-      display: block;
-      width: 100%;
-      height: 330px;
-      object-fit: cover;
-      object-position: top;
-      background: #d8d4c8;
-    }
-
-    .top-card:nth-child(2) .poster,
-    .top-card:nth-child(3) .poster {
-      height: 280px;
-    }
-
-    .rank {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--ink);
-      color: #fff;
-      font-family: Arial, sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      box-shadow: 0 8px 18px rgba(23, 36, 58, 0.24);
-    }
-
-    .top-card:nth-child(1) .rank {
-      background: var(--red);
-    }
-
-    .card-info {
-      min-height: 132px;
-      padding: 18px;
-    }
-
     .tooltip-target {
       position: relative;
       display: inline-block;
@@ -289,83 +205,6 @@
       transform: translate(-50%, 0);
     }
 
-    .card-info h2 {
-      margin: 0 0 12px;
-      font-family: Arial, sans-serif;
-      font-size: 20px;
-      line-height: 1.05;
-    }
-
-    .card-info p {
-      margin: 0;
-      color: var(--red);
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .runners-up {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 54px;
-    }
-
-    .runner-card {
-      display: grid;
-      grid-template-columns: 58px 52px 1fr;
-      align-items: center;
-      gap: 10px;
-      min-height: 78px;
-      padding: 10px;
-      border: 1px solid rgba(23, 36, 58, 0.12);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.74);
-    }
-
-    .runner-card .rank-mini {
-      color: var(--red);
-      font-family: Arial, sans-serif;
-      font-size: 22px;
-      font-weight: 900;
-      text-align: center;
-    }
-
-    .runner-card img,
-    .runner-card .title-art {
-      width: 52px;
-      height: 52px;
-    }
-
-    .runner-card h3 {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.12;
-    }
-
-    .runner-card p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     .section-heading {
       display: flex;
       justify-content: space-between;
@@ -421,7 +260,7 @@
       align-items: center;
       min-height: 82px;
       border-bottom: 1px solid rgba(31, 87, 72, 0.12);
-      column-gap: 8px;
+      column-gap: 14px;
       padding: 8px 10px 8px 6px;
       background: rgba(255, 250, 240, 0.82);
     }
@@ -589,6 +428,7 @@
 
     .movie-thumb {
       width: 62px;
+      margin-right: 12px;
       height: 62px;
       border-radius: 6px;
       object-fit: cover;
@@ -599,6 +439,7 @@
 
     .title-art {
       width: 62px;
+      margin-right: 12px;
       height: 62px;
       border-radius: 6px;
       display: grid;
@@ -632,13 +473,6 @@
     }
 
     @media (max-width: 960px) {
-      .top-grid {
-        grid-template-columns: 1fr 1.15fr 1fr;
-      }
-
-      .runners-up {
-        grid-template-columns: repeat(2, 1fr);
-      }
 
       .poster,
       .top-card:nth-child(2) .poster,
@@ -660,26 +494,6 @@
 
       .summary {
         text-align: left;
-      }
-
-      .top-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .top-card:nth-child(1),
-      .top-card:nth-child(2),
-      .top-card:nth-child(3) {
-        order: unset;
-      }
-
-      .poster,
-      .top-card:nth-child(2) .poster,
-      .top-card:nth-child(3) .poster {
-        height: 300px;
-      }
-
-      .runners-up {
-        grid-template-columns: 1fr;
       }
 
       .section-heading {
@@ -722,16 +536,14 @@
   <main class="page">
     <header>
       <div>
-        <p class="eyebrow">22 teammates · One cozy debate</p>
+        <p class="eyebrow">23 teammates · One cozy debate</p>
         <h1>Holiday Movie Rankings</h1>
       </div>
       <div class="summary">
-        <strong>66</strong>
+        <strong>69</strong>
         <span>total picks</span>
       </div>
     </header>
-
-    <section id="top-movies" aria-label="Top seven movies"></section>
 
     <section>
       <div class="section-heading">
@@ -744,21 +556,18 @@
       <div id="movie-list" class="movie-list" aria-live="polite"></div>
     </section>
 
-    <footer>
-      Title variants and sequels were grouped when clearly the same franchise, including National Lampoon's Christmas
-      Vacation and the Grinch adaptations.
-      Poster thumbnails sourced from Wikipedia/Wikimedia for reference.
-    </footer>
   </main>
 
   <script>
     const movies = [
-      ["Home Alone", 9, "movie-posters/home-alone.jpg"],
+      ["Home Alone", 8, "movie-posters/home-alone.jpg"],
       ["National Lampoon's Christmas Vacation", 9, "movie-posters/christmas-vacation.jpg"],
       ["Elf", 6, "movie-posters/elf.jpg"],
+      ["Home Alone 2", 3, "movie-posters/home-alone-2.jpg"],
       ["How the Grinch Stole Christmas", 4, "movie-posters/grinch-2000.jpg"],
       ["Gremlins", 3, "movie-posters/gremlins.jpg"],
       ["Klaus", 3, "movie-posters/klaus.jpg"],
+      ["The Grinch (2018)", 1, "movie-posters/the-grinch-2018.jpg"],
       ["The Polar Express", 3, "movie-posters/polar-express.jpg"],
       ["Die Hard", 2, "movie-posters/die-hard.jpg"],
       ["Red One", 2, "movie-posters/red-one.jpg"],
@@ -797,9 +606,11 @@
 
     const pickedBy = {
       "National Lampoon's Christmas Vacation": ["Logan Ames", "John Gill", "Austin Elliott", "Todd Harding", "Nils Landsberg", "Michael Snow", "Nick Ruffcorn", "Greg Halligan", "Jack Geiser"],
-      "Home Alone": ["Mildred Samantha Hernandez", "Raju Nichols", "Todd Harding", "Xavier Perez-OC", "Alicia Drummond", "David Maricle", "Maggie Belser", "Erica Dugdale", "Greg Halligan"],
+      "Home Alone": ["Mildred Samantha Hernandez", "Raju Nichols", "Todd Harding", "Xavier Perez-OC", "David Maricle", "Maggie Belser", "Erica Dugdale", "Kevin Tompkins"],
+      "Home Alone 2": ["Greg Halligan", "Kevin Tompkins", "Alicia Drummond"],
       "Elf": ["Monica Roesner", "John Gill", "Todd Harding", "Riley Delancy", "Alicia Drummond", "Erica Dugdale"],
-      "How the Grinch Stole Christmas": ["Logan Ames", "Austin Elliott", "Raju Nichols", "Lance Gerstner"],
+      "How the Grinch Stole Christmas": ["Logan Ames", "Austin Elliott", "Raju Nichols", "Kevin Tompkins"],
+      "The Grinch (2018)": ["Lance Gerstner"],
       "The Santa Clause": ["Kayla Schmitt", "Alicia Drummond", "Greg Halligan"],
       "Klaus": ["Monica Roesner", "Logan Ames", "Mildred Samantha Hernandez"],
       "The Polar Express": ["Raju Nichols", "Riley Delancy", "David Maricle"],
@@ -835,36 +646,6 @@
         : movie[0];
     }
 
-    const topMovies = document.querySelector("#top-movies");
-    topMovies.className = "top-grid";
-    topMovies.innerHTML = movies.slice(0, 3).map((movie) => `
-      <article class="top-card">
-        <span class="rank">${getRank(movie)}</span>
-        <img class="poster" src="${movie[2]}" alt="Poster for ${movie[0]}" />
-        <div class="card-info">
-          <h2>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${tooltipTitle(movie)}</h2>
-          <p>${movie[1]} ${movie[1] === 1 ? "pick" : "picks"}</p>
-        </div>
-      </article>
-    `).join("");
-
-    topMovies.insertAdjacentHTML("afterend", `
-      <div class="runners-up" aria-label="Ranks four through seven">
-        ${movies.slice(3, 7).map((movie) => {
-      const image = movie[2]
-        ? `<img src="${movie[2]}" alt="Poster for ${movie[0]}" />`
-        : `<div class="title-art">${movie[0]}</div>`;
-      return `
-            <article class="runner-card">
-              <span class="rank-mini">${getRank(movie)}</span>
-              ${image}
-              <div><h3>${hasTie(movie) ? '<span class="tie-badge">TIE</span>' : ''}${tooltipTitle(movie)}</h3><p>${movie[1]} picks</p></div>
-            </article>
-          `;
-    }).join("")}
-      </div>
-    `);
-
     const list = document.querySelector("#movie-list");
     const search = document.querySelector("#search");
 
@@ -874,7 +655,7 @@
 
       const ranksToShow = query ? filtered : [
         movies.slice(0, 15),
-        movies.slice(15, 30)
+        movies.slice(15, 31)
       ];
 
       list.innerHTML = query
