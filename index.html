@@ -763,72 +763,16 @@
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) drawSnow();
 
     const musicToggle = document.querySelector(".music-toggle");
-    let audioContext = null;
-    let musicTimer = null;
-    let musicStep = 0;
-
-    const holidayNotes = [
-      { frequency: 329.63, duration: 300 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 329.63, duration: 600 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 329.63, duration: 600 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 392.00, duration: 300 },
-      { frequency: 261.63, duration: 300 },
-      { frequency: 293.66, duration: 300 },
-      { frequency: 329.63, duration: 900 },
-      { frequency: 349.23, duration: 300 },
-      { frequency: 349.23, duration: 300 },
-      { frequency: 349.23, duration: 300 },
-      { frequency: 349.23, duration: 300 },
-      { frequency: 349.23, duration: 300 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 329.63, duration: 300 },
-      { frequency: 392.00, duration: 300 },
-      { frequency: 392.00, duration: 300 },
-      { frequency: 349.23, duration: 300 },
-      { frequency: 293.66, duration: 300 },
-      { frequency: 261.63, duration: 900 }
-    ];
-
-    function playHolidayNote(frequency, duration = 300) {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = "triangle";
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.10, audioContext.currentTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + (duration / 1000) * 0.88);
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-      oscillator.start();
-      oscillator.stop(audioContext.currentTime + duration / 1000);
-    }
+    const jingleBells = new Audio("audio/jingle-bells.mp3");
+    jingleBells.loop = true;
+    jingleBells.volume = 0.55;
 
     function startMusic() {
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      audioContext.resume();
-      musicStep = 0;
-
-      function scheduleNextNote() {
-        const note = holidayNotes[musicStep % holidayNotes.length];
-        playHolidayNote(note.frequency, note.duration);
-        musicStep++;
-        musicTimer = window.setTimeout(scheduleNextNote, note.duration);
-      }
-
-      scheduleNextNote();
+      jingleBells.play().catch(() => {});
     }
 
     function stopMusic() {
-      window.clearTimeout(musicTimer);
-      musicTimer = null;
-      if (audioContext) audioContext.suspend();
+      jingleBells.pause();
     }
 
     musicToggle.addEventListener("click", () => {
