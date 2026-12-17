@@ -52,55 +52,6 @@
       background: var(--green);
     }
 
-    .christmas-mouse,
-    .trail-reindeer {
-      position: fixed;
-      left: 0;
-      top: 0;
-      z-index: 45;
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-      font-size: 36px;
-      line-height: 1;
-      filter: drop-shadow(0 7px 7px rgba(8, 40, 31, 0.26));
-      transform: translate(-100px, -100px);
-      will-change: transform;
-    }
-
-    .christmas-mouse {
-      z-index: 46;
-    }
-
-    .christmas-mouse::before {
-      content: "";
-      position: absolute;
-      width: 17px;
-      height: 12px;
-      left: 15px;
-      top: -1px;
-      transform: rotate(-12deg);
-      border-radius: 11px 11px 3px 3px;
-      background: var(--red);
-      border-bottom: 3px solid var(--cream);
-      box-shadow: 8px 7px 0 -4px var(--cream);
-    }
-
-    .trail-reindeer {
-      z-index: 44;
-      font-size: 40px;
-      opacity: 0.92;
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      .christmas-mouse,
-      .trail-reindeer {
-        display: none;
-      }
-    }
-
     body {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
@@ -710,8 +661,6 @@
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <button class="music-toggle" type="button" aria-label="Play Christmas music" aria-pressed="false" title="Play Christmas music">&#9835;</button>
-  <div class="christmas-mouse" aria-hidden="true">🐭</div>
-  <div class="trail-reindeer" aria-hidden="true">🦌</div>
   <main class="page">
     <header>
       <div>
@@ -933,35 +882,6 @@
     resizeSnow();
     window.addEventListener("resize", resizeSnow);
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) drawSnow();
-
-    const christmasMouse = document.querySelector(".christmas-mouse");
-    const trailReindeer = document.querySelector(".trail-reindeer");
-    let mouseTargetX = -100;
-    let mouseTargetY = -100;
-    let mouseX = -100;
-    let mouseY = -100;
-    let reindeerX = -100;
-    let reindeerY = -100;
-
-    window.addEventListener("pointermove", (event) => {
-      mouseTargetX = event.clientX - 24;
-      mouseTargetY = event.clientY - 24;
-    });
-
-    function followPointer() {
-      mouseX += (mouseTargetX - mouseX) * 0.22;
-      mouseY += (mouseTargetY - mouseY) * 0.22;
-      reindeerX += (mouseX - reindeerX - 52) * 0.08;
-      reindeerY += (mouseY - reindeerY + 20) * 0.08;
-
-      christmasMouse.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-      trailReindeer.style.transform = `translate(${reindeerX}px, ${reindeerY}px)`;
-      requestAnimationFrame(followPointer);
-    }
-
-    if (!window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-      followPointer();
-    }
 
     const musicToggle = document.querySelector(".music-toggle");
     let audioContext = null;
