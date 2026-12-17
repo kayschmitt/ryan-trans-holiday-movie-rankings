@@ -238,14 +238,13 @@
       cursor: help;
     }
 
-    .tooltip-target::after {
-      content: attr(data-tooltip);
+    .tooltip-box {
       position: absolute;
       left: 50%;
-      bottom: calc(100% + 10px);
-      z-index: 80;
-      width: max-content;
-      max-width: 280px;
+      top: calc(100% + 10px);
+      z-index: 100;
+      width: 220px;
+      max-width: calc(100vw - 32px);
       padding: 10px 12px;
       border: 1px solid rgba(255, 250, 240, 0.28);
       border-radius: 6px;
@@ -255,8 +254,7 @@
       font-family: Arial, sans-serif;
       font-size: 12px;
       font-weight: 700;
-      line-height: 1.55;
-      white-space: pre-line;
+      line-height: 1.35;
       text-align: left;
       opacity: 0;
       visibility: hidden;
@@ -265,9 +263,27 @@
       pointer-events: none;
     }
 
-    .tooltip-target:hover::after,
-    .tooltip-target:focus-within::after,
-    .tooltip-target:focus::after {
+    .tooltip-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #e5b84b;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tooltip-box ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .tooltip-box li {
+      margin: 2px 0;
+    }
+
+    .tooltip-target:hover .tooltip-box,
+    .tooltip-target:focus-within .tooltip-box,
+    .tooltip-target:focus .tooltip-box {
       opacity: 1;
       visibility: visible;
       transform: translate(-50%, 0);
@@ -815,7 +831,7 @@
     function tooltipTitle(movie) {
       const names = pickedBy[movie[0]] || [];
       return names.length
-        ? `<span class="tooltip-target" tabindex="0" data-tooltip="${names.join("\\n")}" title="Picked by: ${names.join(", ")}">${movie[0]}</span>`
+        ? `<span class="tooltip-target" tabindex="0" aria-label="${movie[0]}. Chosen by ${names.join(", ")}"><span class="title-text">${movie[0]}</span><span class="tooltip-box" role="tooltip"><strong>Chosen by</strong><ul>${names.map((name) => `<li>${name}</li>`).join("")}</ul></span></span>`
         : movie[0];
     }
 
